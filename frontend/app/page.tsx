@@ -30,7 +30,7 @@ interface CompareResponse {
 }
 
 const SAMPLE_SEARCHES = [
-  "Sonata Poze SP70040KM01W",
+  "iPhone 16",
   "Sony WH-1000XM5",
   "Apple AirPods Pro 2",
   "Nike Air Force 1",
@@ -51,7 +51,7 @@ const KEYWORD_RULES = [
     step: "01",
     title: "Include the Model or SKU Code",
     desc: "Amazon, Flipkart, and Myntra rewrite product titles differently. Including the exact model number locks onto the exact same item across every store.",
-    example: "Sonata Poze SP70040KM01W",
+    example: "Casio Edifice EFR-526D",
   },
   {
     step: "02",
@@ -76,7 +76,7 @@ const KEYWORD_RULES = [
 const SEARCH_COMPARISONS = [
   {
     weak: "blue metal strap watch for men",
-    strong: "Sonata Poze SP70040KM01W",
+    strong: "Casio Edifice EFR-526D",
     reason: "Matches exact dial & strap across Amazon, Flipkart & Myntra",
   },
   {
@@ -309,7 +309,7 @@ export default function HomePage() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Try 'Sonata Poze SP70040KM01W' or 'Sony WH-1000XM5'..."
+                  placeholder="Try 'iPhone 16' or 'Sony WH-1000XM5'..."
                   className="h-12 w-full rounded-xl bg-transparent pl-11 pr-9 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none sm:text-base"
                 />
                 {query && !loading && (
