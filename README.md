@@ -10,6 +10,10 @@ PriceScout scans major Indian online retailers and uses Google Gemini to filter 
 
 ## 🎥 Demo
 
+
+https://github.com/user-attachments/assets/42dc857b-80cd-4cac-961e-c70cf52bfa68
+
+
 <!-- 
   HOW TO ADD YOUR 10-SECOND MP4 VIDEO ON GITHUB:
   1. Open this README.md on GitHub and click the Edit (pencil) icon.
