@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceScout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 390px;
+      min-height: 240px;
+      max-height: 580px;
+      overflow-y: auto;
+      background: #FAF7F2;
+      color: #1c1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: #C85A32; }
+    .badge-site {
+      font-size: 11px;
+      font-weight: 600;
+      color: #57534e;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .search-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      color: #1c1917;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-row input:focus { border-color: #C85A32; }
+    .search-row button {
+      height: 36px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: #C85A32;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .search-row button:hover { background: #B24D28; }
+    .search-row button:disabled { background: #d6d3d1; cursor: not-allowed; }
+    .controls {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toggle-btn {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      color: #44403c;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .refresh-btn {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      color: #57534e;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .refresh-btn:hover { border-color: #C85A32; color: #C85A32; }
+    .verdict {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid transparent;
+    }
+    .verdict.win {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .verdict.cheaper {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+    .verdict-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .verdict-sub {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    .summary {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .best-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #047857;
+    }
+    .savings {
+      font-size: 12px;
+      font-weight: 600;
+      color: #C85A32;
+    }
+    .summary-meta {
+      font-size: 11px;
+      color: #78716c;
+      margin-top: 4px;
+    }
+    .status {
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 13px;
+      color: #57534e;
+    }
+    .error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .offers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease;
+    }
+    .offer-card:hover { border-color: #C85A32; }
+    .offer-card.cheapest {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+    .offer-left { min-width: 0; flex: 1; }
+    .store-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .store-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1c1917;
+    }
+    .pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .pill-best { background: #059669; color: #ffffff; }
+    .pill-verified { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-live { background: #fff7ed; color: #C85A32; border: 1px solid #fed7aa; }
+    .offer-title {
+      font-size: 11px;
+      color: #78716c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .offer-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .offer-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+    .offer-diff {
+      font-size: 10px;
+      color: #78716c;
+    }
+    .offer-diff.lowest {
+      color: #047857;
+      font-weight: 600;
+    }
+    .offer-diff.save {
+      color: #C85A32;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">Price<span>Scout</span></div>
+    <div id="siteBadge" class="badge-site">Ready</div>
+  </div>
+
+  <form id="searchForm" class="search-row">
+    <input id="queryInput" type="text" placeholder="Product name or store URL..." />
+    <button id="searchBtn" type="submit">Scan</button>
+  </form>
+
+  <div id="errorBox" class="error"></div>
+
+  <div id="controlsBar" class="controls">
+    <button id="trustedToggle" type="button" class="toggle-btn">
+      Trusted Indian Stores Only
+    </button>
+    <div class="controls-right">
+      <span id="cacheTag" style="color:#78716c;font-size:11px;"></span>
+      <button id="refreshBtn" type="button" class="refresh-btn" title="Force live refresh">↻</button>
+    </div>
+  </div>
+
+  <div id="verdictBox" class="verdict">
+    <div id="verdictTitle" class="verdict-title"></div>
+    <div id="verdictSub" class="verdict-sub"></div>
+  </div>
+
+  <div id="summaryBox" class="summary">
+    <div class="summary-row">
+      <div id="bestPrice" class="best-price">₹0</div>
+      <div id="savingsText" class="savings"></div>
+    </div>
+    <div id="summaryMeta" class="summary-meta"></div>
+  </div>
+
+  <div id="statusBox" class="status">Open any Indian shopping page or search above.</div>
+  <div id="offersList" class="offers"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

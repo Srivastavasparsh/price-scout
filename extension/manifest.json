@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "PriceScout India",
+  "version": "1.0.0",
+  "description": "Find the real lowest price across Amazon, Flipkart, Croma, Tata CLiQ, Myntra & more.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PriceScout — Check Lowest Price"
+  }
+}

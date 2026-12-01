@@ -1,0 +1,9 @@
+.env
+backend/.env
+frontend/.env.local
+backend/venv/
+backend/__pycache__/
+backend/pricescout.db
+frontend/node_modules/
+frontend/.next/
+.DS_Store
